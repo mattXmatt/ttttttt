@@ -1,0 +1,256 @@
+.applet_page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f5f5f5;
+}
+
+.applet_header {
+    width: 100%;
+    background-color: var(--background-color);
+    color: white;
+    padding: 3rem 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.applet_info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.applet_logo {margin-left: 40px;
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.applet_title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.applet_service {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin: 0;
+    opacity: 0.95;
+}
+
+.applet_author {
+    font-size: 0.95rem;
+    margin: 0;
+    opacity: 0.85;
+}
+
+.applet_body {
+    width: 100%;
+    max-width: 900px;
+    padding: 3rem 2rem;
+    margin: 0 auto;
+}
+
+.applet_description {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    text-align: left;
+}
+
+.applet_description h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0 0 1rem 0;
+    color: #191414;
+}
+
+.applet_description p {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.configuration_description {
+    font-size: 0.9rem;
+    color: #666;
+    margin: 0.5rem 0 0 0;
+    line-height: 1.5;
+}
+
+.applet_configuration {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.applet_configuration h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0 0 1.5rem 0;
+    color: #191414;
+    text-align: left;
+}
+
+.configuration_item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.configuration_label {
+    font-weight: 600;
+    color: #191414;
+    font-size: 0.95rem;
+}
+
+.required {
+    color: #e74c3c;
+    margin-left: 0.25rem;
+}
+
+.configuration_input {
+    padding: 0.75rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+}
+
+.configuration_input:focus {
+    outline: none;
+    border-color: #191414;
+    box-shadow: 0 0 0 3px rgba(25, 20, 20, 0.1);
+}
+
+.configuration_input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #191414;
+}
+
+.applet_parameters {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.applet_parameters h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0 0 1.5rem 0;
+    color: #191414;
+    text-align: left;
+}
+
+.parameter_item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    text-align: left;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.parameter_item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.parameter_label {
+    font-weight: 600;
+    color: #191414;
+    font-size: 0.95rem;
+}
+
+.parameter_input {
+    padding: 0.75rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: #ffffff;
+    cursor: text;
+    transition: border-color 0.2s;
+}
+
+.parameter_input:focus {
+    outline: none;
+    border-color: #191414;
+    box-shadow: 0 0 0 3px rgba(25, 20, 20, 0.1);
+}
+
+.parameter_default {
+    font-size: 0.85rem;
+    color: #888;
+    margin: 0;
+    font-style: italic;
+}
+
+.connect_btn {
+    background-color: #191414;
+    color: white;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 1rem;
+}
+
+.connect_btn:hover {
+    background-color: #2a2520;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.activate_btn {
+    background-color: #1DB954;
+    color: white;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+    margin-left: 40px;
+}
+
+.activate_btn:hover {
+    background-color: #1ed760;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(30, 215, 96, 0.3);
+}
+
+.connection_message {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    background-color: #f0f0f0;
+    color: #191414;
+}

@@ -1,0 +1,43 @@
+@font-face {
+    font-family: 'OpenDyslexic';
+    src: url('./fonts/OpenDyslexic-Regular.otf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+
+body {
+    margin: 0;
+    background-color: #F0F7FE;
+    font-family: 'Open Sans';
+}
+
+body.dyslexique {
+    font-family: 'OpenDyslexic';
+}
+
+body.dark {
+    background-color: black;
+    color: white;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  
+  /* Si tu veux que les boutons et inputs s’adaptent aussi */
+  body.dark button,
+  body.dark input,
+  body.dark select,
+  body.dark textarea {
+    background-color: #1a1a1a;
+    color: white;
+    border: 1px solid #333;
+  }
+  
+  body.dark a {
+    color: white;
+  }
+  
+  /* Exemple pour navbar/footer */
+  body.dark .navbar,
+  body.dark .footer {
+    background-color: #1a1a1a;
+    color: white;
+  }

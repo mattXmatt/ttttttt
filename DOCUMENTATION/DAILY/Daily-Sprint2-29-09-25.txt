@@ -1,0 +1,30 @@
+Daily 29/09/2025
+
+Noah (Assigné Astek):
+    à faire:  login page mobile
+
+Pierre:
+    fait: mise en place de modele, interfaces pour    authentification via form
+
+    à faire: finir authentification via form, commencer l'identification via OAuth2
+
+
+Thomas:
+    fait:
+        Home page, Login Page, Navbar et footer
+
+    à faire:
+        Register page, service page
+
+Maxime:
+    fait:
+        Les routes globales
+
+    à faire:
+         encore service for service list
+
+Matthias:
+    fait:
+        modele, interface pour Service
+    à faire:
+        finish encore service for Service (read service)

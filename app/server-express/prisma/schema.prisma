@@ -1,0 +1,207 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum ExecutionStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  firstName String?
+  lastName  String?
+  isVerified Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  applets         Applet[]
+  connections     OAuthConnection[]
+  pendingOAuth    PendingOAuth[]
+  verificationToken VerificationToken[]
+}
+
+model VerificationToken {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Provider {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  displayName String
+  description String
+  iconUrl     String?
+  websiteUrl  String
+  requiresOAuth Boolean
+  oauthProvider String?
+  authorizationUrl String?
+  tokenUrl    String?
+  userInfoUrl String?
+  defaultScope String[] @default([])
+  oauthParams Json?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  services         Service[]
+  oauthConnections OAuthConnection[]
+}
+
+model Service {
+  id           String    @id @default(cuid())
+  name         String    @unique
+  displayName  String
+  description  String
+  iconUrl      String?
+  websiteUrl   String
+  isWebhook    Boolean   @default(false)
+  webhookUrl   String?
+  webhookSecret String?
+  providerId   String
+  provider     Provider  @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  events           Event[]
+  requiredForApplets Applet[]
+  connections      OAuthConnection[]
+}
+
+enum StepType {
+  TRIGGER
+  ACTION
+}
+
+model Event {
+  id          String      @id @default(cuid())
+  name        String
+  description String
+  type        StepType
+  parametersSchema Json?
+  pollInterval     Int?
+  serviceId   String
+  service     Service     @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  AppletStep  AppletStep[]
+
+  @@unique([serviceId, name])
+}
+
+model Applet {
+  id            String    @id @default(cuid())
+  name          String    @unique
+  displayName   String?
+  userId        String?
+  user          User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  description   String?
+  author        String    @default("user")
+  tags          String[]  @default([])
+  isPublic      Boolean   @default(false)
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  totalRuns     Int       @default(0)
+  lastRunAt     DateTime?
+  lastRunStatus String?
+
+  requiredServices Service[]
+  parameters       Json?
+
+  appletSteps AppletStep[]
+  executions  AppletExecution[]
+
+  @@index([userId])
+}
+
+model AppletStep {
+  id            String           @id @default(cuid())
+  appletId      String
+  applet        Applet           @relation(fields: [appletId], references: [id], onDelete: Cascade)
+  eventId       String
+  event         Event            @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  connectionId  String?
+  connection    OAuthConnection? @relation(fields: [connectionId], references: [id], onDelete: SetNull)
+  serviceId     String
+  type          StepType
+  execIndex     Int
+  configuration Json?
+  conditions    Json?
+  schedule      String?
+  delayMinutes  Int?
+  lastCheckedAt DateTime?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  triggerState  Json?
+
+  @@unique([appletId, execIndex])
+  @@index([appletId])
+  @@index([type])
+  @@index([appletId, type])
+}
+
+model OAuthConnection {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  providerId String
+  provider  Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  serviceId String?
+  service   Service? @relation(fields: [serviceId], references: [id])
+  accessToken String
+  refreshToken String?
+  expiresAt    DateTime?
+  scope        String[] @default([])
+  providerUserId String?
+  providerUsername String?
+  providerEmail    String?
+  providerAvatarUrl String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  appletSteps AppletStep[]
+
+  @@unique([userId, providerId])
+  @@index([userId])
+}
+
+model PendingOAuth {
+  id        String   @id @default(cuid())
+  state     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider  String
+  isLink    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model AppletExecution {
+  id          String    @id @default(cuid())
+  appletId    String
+  applet      Applet    @relation(fields: [appletId], references: [id], onDelete: Cascade)
+  status      ExecutionStatus @default(PENDING)
+  error       String?
+  triggerData Json?
+  stepResults Json?
+  createdAt   DateTime  @default(now())
+  completedAt DateTime?
+
+  @@index([appletId])
+}

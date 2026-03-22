@@ -1,0 +1,56 @@
+Sprint 4
+
+Daily 22/10/25
+
+Noah:
+    fait: Dégradé de couleurs pour les applets
+
+Pierre:
+    fait: réalisation de services
+
+Thomas:
+    fait: la page pour les dyslexiques
+
+Maxime:
+    fait: aide Mathias pour la création d'un applet dans le back-end
+
+Matthias:
+    fait: essaie de créer un applet dans le back-end
+
+
+
+
+Daily 27/10/25
+
+Noah (Assigné Astek):
+    fait: la liaison mobile avec la database
+
+Pierre:
+    fait: réalisation des actions et réactions
+
+Thomas:
+    fait: toutes les pages pour le front-end
+
+Maxime:
+    fait: Aide Pierre pour la réalisation des oauth des services
+
+Matthias:
+    fait: Réfacto du back-end
+
+
+Daily 28/10/25
+
+Noah:
+    à faire: Page d'applets et d'un service
+
+Pierre:
+    fait: finalisation d'applets prédéfinis
+
+Thomas :
+    fait: Mode sombre et page de profile
+
+Maxime:
+    fait: Aide Thomas pour la finalisation du front-end
+
+Matthias:
+    fait: Aide Noah pour la réalisation des oauth2 pour le back

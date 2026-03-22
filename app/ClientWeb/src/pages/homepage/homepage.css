@@ -1,0 +1,116 @@
+.Homepage_title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    height: 30vh;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: white;
+    position: relative;
+    z-index: 1;
+}
+
+.Homepage_text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 1;
+}
+
+.Homepage_text {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+.Homepage_title_1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: white;
+  margin: 0;
+  line-height: 1.1;
+  position: relative;
+  z-index: 1;
+}
+
+.Homepage_title_2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+  line-height: 1.1;
+  position: relative;
+  z-index: 1;
+}
+
+.image_container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  height: 30vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.images_back_image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(60%);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+.applets_section {
+    text-align: center;
+    padding: 2rem;
+}
+
+.applets_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(5vw, 15vw));
+    gap: 2rem;
+    justify-content: center;
+    margin-bottom: 5vh;
+}
+
+.home_services_grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 3vh 0;
+  }
+
+.Explore_all {
+    display: flex;
+    justify-content: center;
+    margin-top: 3vh;
+}
+
+.Explore_all button {
+    background-color: black;
+    color: white;
+    border: none;
+    border-radius: 3rem;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.Explore_all button:hover {
+    transform: scale(1.05);
+}

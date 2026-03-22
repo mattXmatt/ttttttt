@@ -1,0 +1,89 @@
+{
+  "id": "github_push_to_discord_dm",
+  "name": "github_push_to_discord_dm",
+  "displayName": "Discord DM notification on GitHub push",
+  "description": "Receive Discord DM when someone pushes to your repository",
+  "iconUrl": "",
+
+  "category": "Development",
+  "tags": ["github", "discord", "notification", "push", "dm"],
+
+  "author": "official",
+
+  "isPublic": true,
+  "isActive": true,
+
+  "requiredServices": [],
+
+  "configurationTemplate": {
+    "repository": {
+      "type": "string",
+      "label": "GitHub Repository",
+      "description": "Repository to monitor (owner/repo)",
+      "required": true,
+      "placeholder": "octocat/Hello-World"
+    },
+    "branch": {
+      "type": "string",
+      "label": "Branch (optional)",
+      "description": "Leave empty to monitor all branches",
+      "required": false,
+      "placeholder": "main"
+    },
+    "discordBotToken": {
+      "type": "string",
+      "label": "Discord Bot Token",
+      "description": "Your Discord bot token",
+      "required": true,
+      "placeholder": "YOUR_DISCORD_TOKEN"
+    },
+    "discordUserId": {
+      "type": "string",
+      "label": "Your Discord User ID",
+      "description": "Your Discord user ID (enable Developer Mode to copy)",
+      "required": true,
+      "placeholder": "123456789012345678"
+    }
+  },
+
+  "steps": [
+    {
+      "type": "trigger",
+      "eventId": "github_new_push",
+      "serviceId": "github",
+      "configuration": {
+        "repository": "{{config.repository}}",
+        "branch": "{{config.branch}}"
+      },
+      "timing": {
+        "type": "immediate"
+      }
+    },
+    {
+      "type": "action",
+      "eventId": "discord_send_dm",
+      "serviceId": "discord",
+      "configuration": {
+        "botToken": "{{config.discordBotToken}}",
+        "userId": "{{config.discordUserId}}",
+        "message": "GitHub Push Alert!\nRepository: {{trigger.repository}}\nBranch: {{trigger.branch}}\nCommits: {{trigger.commits}}\nPusher: {{trigger.pusher}}\n{{trigger.compareUrl}}"
+      },
+      "timing": {
+        "type": "immediate"
+      }
+    }
+  ],
+
+  "examples": [
+    {
+      "title": "Production deployment alert",
+      "description": "Get DM when code is pushed to production",
+      "configuration": {
+        "repository": "mycompany/api",
+        "branch": "production",
+        "discordBotToken": "YOUR_BOT_TOKEN",
+        "discordUserId": "YOUR_USER_ID"
+      }
+    }
+  ]
+}

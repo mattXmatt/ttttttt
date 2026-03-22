@@ -1,0 +1,11 @@
+.build/
+.android/
+.ios/
+.macos/
+.windows/
+linux/
+web/
+build/
+.git/
+.idea/
+.vscode/

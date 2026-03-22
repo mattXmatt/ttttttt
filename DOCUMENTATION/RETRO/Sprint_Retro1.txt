@@ -1,0 +1,29 @@
+Pierre:
+
+    Pierre a galéré sur la réalisation des POC pour le back-end
+
+    Note: Ne doit pas trop se disperser dans ses recherches
+
+Noah (Assigné WEI):
+
+    Noah a trouvé ce sprint très interressant car il a pu découvrir plein de technologies différentes dont le flutter
+
+    Note: Commencer à plus de documenter et regarder les documentations sur le Flutter avant de commencer le Flutter
+
+Thomas:
+
+    Thomas a bien travaillé sur les POC du front-end
+
+    Note: Mieux se concentrer sur le travail 
+
+Maxime:
+
+    Maxime a bien apprécié ce sprint avec les découvertes de l'angular et les diverses technologies du back-end
+
+    Note: Devrait plus se documenter sur les technologies
+
+Matthias:
+
+    Matthias n'a pas apprécié le sprint car il a du réaliser toute l'organisation de chaque sprint et pour la defense plan
+
+    Note: Devrait délaisser plus de travail à ses coéquipiers

@@ -1,0 +1,56 @@
+Sprint 4
+
+Daily 15/10/25
+
+Noah:
+    fait: la page de services
+
+Pierre:
+    à faire: changer la technologie pour le back-end
+
+Thomas:
+    fait: la page d'areas
+
+Maxime:
+    à faire: changer la technologie pour le back-end
+
+Matthias:
+    à faire: changer la technologie pour le back-end
+
+
+
+
+Daily 20/10/25
+
+Noah (Assigné Astek):
+    fait: la page d'areas
+
+Pierre:
+    fait: trouver tous les services à réaliser
+
+Thomas:
+    fait: la page d'un service 
+
+Maxime:
+    fait: Aide Matthias pour la dockerisation du back-end
+
+Matthias:
+    fait: en train de réaliser la dockertisation du back-end
+
+
+Daily 21/10/25
+
+Noah:
+    à faire: Lier le mobile avec le back
+
+Pierre:
+    fait: réalisation d'un service
+
+Thomas :
+    fait: page d'une area
+
+Maxime:
+    fait: Réfacto du back-end
+
+Matthias:
+    fait: Création des databases

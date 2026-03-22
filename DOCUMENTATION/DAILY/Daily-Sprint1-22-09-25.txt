@@ -1,0 +1,19 @@
+Maxime aujourd'hui :
+    - faire schemat DB
+    - archi root
+
+Thomas aujourd'hui :
+    - PPT pour la premier miles stones
+    - archi
+
+Pierre aujourd'hui :
+    - POC backend Typescripte
+    - archi
+
+Noah aujourd'hui :
+    - PDF Benchmark mobil (React Native, Flutter, Kotlin)
+    - POC apk mobil
+    - POC mobil connection DB
+
+Matthias aujourd'hui :
+    - architecture

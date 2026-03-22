@@ -1,0 +1,88 @@
+{
+  "id": "reddit_gaming_posts_to_discord",
+  "name": "reddit_gaming_posts_to_discord",
+  "displayName": "Reddit gaming posts to Discord",
+  "description": "Share trending posts from gaming subreddits to Discord",
+  "iconUrl": "",
+
+  "category": "Gaming",
+  "tags": ["reddit", "discord", "gaming", "news", "community"],
+
+  "author": "official",
+
+  "isPublic": true,
+  "isActive": true,
+
+  "requiredServices": [],
+
+  "configurationTemplate": {
+    "subreddit": {
+      "type": "string",
+      "label": "Subreddit",
+      "description": "Gaming subreddit to monitor",
+      "required": true,
+      "placeholder": "gaming"
+    },
+    "discordChannelId": {
+      "type": "string",
+      "label": "Discord Channel ID",
+      "description": "Channel to share posts",
+      "required": true,
+      "placeholder": "123456789012345678"
+    },
+    "minScore": {
+      "type": "number",
+      "label": "Minimum Score",
+      "description": "Only share posts above this score",
+      "required": true,
+      "placeholder": "100"
+    }
+  },
+
+  "steps": [
+    {
+      "type": "trigger",
+      "eventId": "reddit_new_post_in_subreddit",
+      "serviceId": "reddit",
+      "configuration": {
+        "subreddit": "{{config.subreddit}}"
+      },
+      "timing": {
+        "type": "immediate"
+      },
+      "conditions": {
+        "conditions": [
+          {
+            "field": "score",
+            "operator": "greater_than",
+            "value": "{{config.minScore}}"
+          }
+        ]
+      }
+    },
+    {
+      "type": "action",
+      "eventId": "discord_send_message",
+      "serviceId": "discord",
+      "configuration": {
+        "channelId": "{{config.discordChannelId}}",
+        "message": "Trending on r/{{config.subreddit}}\n\n{{trigger.title}}\n\nby u/{{trigger.author}} | Score: {{trigger.score}}\n\n{{trigger.url}}"
+      },
+      "timing": {
+        "type": "immediate"
+      }
+    }
+  ],
+
+  "examples": [
+    {
+      "title": "Gaming news aggregator",
+      "description": "Share popular gaming posts",
+      "configuration": {
+        "subreddit": "gaming",
+        "discordChannelId": "123456789012345678",
+        "minScore": 500
+      }
+    }
+  ]
+}

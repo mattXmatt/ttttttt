@@ -1,0 +1,56 @@
+Sprint 3
+
+Daily 01/10/25
+
+Noah (PCP + Assigné Astek):
+    à faire: faire la page de login et de register pour le mobile
+
+Pierre (PCP):
+    fait: S'est renseigné sur les areas à réaliser
+
+Thomas (PCP):
+    fait: A terminé la page de login et de register pour le web
+
+Maxime (PCP):
+    fait: Réalisé le CRUD des routes pour les Areas
+
+Matthias (PCP):
+    fait: Dockeriser le front-end
+
+    à faire: Dockeriser le back-end
+
+
+
+Daily 06/10/25
+
+Noah (Assigné Astek):
+    fait: travaille les widgets pour les areas sur la home page
+
+Pierre:
+    travaille: travaille sur l'implémentations des areas
+
+Thomas:
+    fait: réalisation des pages services et areas avec liaison avec le back-end
+
+Maxime:
+    fait: Aide Matthias pour la dockerisation du back-end
+
+Matthias:
+    à faire: Dockeriser le back-end
+
+
+Daily 07/10/25
+
+Noah (Assigné Astek):
+    à faire: Lier le la login page avec la database
+
+Pierre:
+    fait: fixer les databases pour les areas
+
+Thomas (Indisponible):
+
+Maxime:
+    fait: CI/CD Et Aide Matthias pour la dockerisation du back-end
+
+Matthias:
+    à faire: dockertisation du back-end

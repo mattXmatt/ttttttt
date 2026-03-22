@@ -1,0 +1,80 @@
+{
+  "id": "github_gamedev_push_to_discord",
+  "name": "github_gamedev_push_to_discord",
+  "displayName": "GitHub game development commits to Discord",
+  "description": "Track game development progress by posting commits to Discord",
+  "iconUrl": "",
+
+  "category": "Gaming",
+  "tags": ["github", "discord", "commits", "game dev", "development"],
+
+  "author": "official",
+
+  "isPublic": true,
+  "isActive": true,
+
+  "requiredServices": [],
+
+  "configurationTemplate": {
+    "repository": {
+      "type": "string",
+      "label": "Repository",
+      "description": "Game project repository (owner/repo)",
+      "required": true,
+      "placeholder": "username/game-project"
+    },
+    "branch": {
+      "type": "string",
+      "label": "Branch",
+      "description": "Branch to monitor",
+      "required": true,
+      "placeholder": "main"
+    },
+    "discordChannelId": {
+      "type": "string",
+      "label": "Discord Channel ID",
+      "description": "Channel for commit notifications",
+      "required": true,
+      "placeholder": "123456789012345678"
+    }
+  },
+
+  "steps": [
+    {
+      "type": "trigger",
+      "eventId": "github_new_push",
+      "serviceId": "github",
+      "configuration": {
+        "repository": "{{config.repository}}",
+        "branch": "{{config.branch}}"
+      },
+      "timing": {
+        "type": "immediate"
+      }
+    },
+    {
+      "type": "action",
+      "eventId": "discord_send_message",
+      "serviceId": "discord",
+      "configuration": {
+        "channelId": "{{config.discordChannelId}}",
+        "message": "New commit to {{config.repository}}\n\nCommit: {{trigger.message}}\n\nAuthor: {{trigger.author}}\n\nView: {{trigger.url}}"
+      },
+      "timing": {
+        "type": "immediate"
+      }
+    }
+  ],
+
+  "examples": [
+    {
+      "title": "Track game development commits",
+      "description": "Keep team updated on code changes",
+      "configuration": {
+        "repository": "username/game-project",
+        "branch": "main",
+        "discordChannelId": "123456789012345678"
+      }
+    }
+  ]
+}

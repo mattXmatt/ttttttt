@@ -1,0 +1,126 @@
+.profile_page {
+  max-width: 25vw;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+.button_oatuh {
+  text-align: center;
+  margin: 50px 0;
+  margin-top: 6vh;
+  margin-bottom: -6vh;
+}
+
+.link_oauth {
+  display: inline-block;
+  padding: 10px 22px;
+  background-color: #2563eb;
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  cursor: pointer;
+}
+
+button {
+  font-size: 24px;
+}
+
+span {
+  font-size: 24px;
+}
+
+p {
+  font-size: 24px;
+}
+
+.profile_info p:first-child {
+  padding-top: 5rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  color: #1e293b;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+.profile_header {
+  text-align: center;
+  margin-top: 10vh;
+  margin-bottom: 7.5vh;
+}
+
+.avatar {
+  width: 15vw;
+  height: 15vw;
+  background-color: #ccc;
+  border-radius: 50%;
+  margin: 0 auto 0.625rem auto;
+}
+
+.logout_btn {
+  background-color: #ff5a5f;
+  color: white;
+  border: none;
+  padding: 1.25rem 4.5rem;
+  border-radius: 3vh;
+  cursor: pointer;
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 3.125rem;
+}
+
+.setting {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 5.5vw;
+  height: 2.75vw;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 2.75vw;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  width: 2.25vw;
+  height: 2.25vw;
+  left: 0.25vw;
+  bottom: 0.25vw;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #2196F3;
+}
+
+input:checked + .slider:before {
+  transform: translateX(2.75vw);
+}

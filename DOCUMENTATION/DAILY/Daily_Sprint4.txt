@@ -1,0 +1,56 @@
+Sprint 4
+
+Daily 08/10/25
+
+Noah (PCP):
+    à faire: Lier le la login page avec la database
+
+Pierre (PCP):
+    fait: fixer les databases pour les areas
+
+Thomas (PCP):
+    fait: A terminé la page de login et de register pour le web
+
+Maxime (PCP):
+    fait: Réalisé le CRUD des routes pour les Areas
+
+Matthias (PCP):
+    fait: Dockeriser le back-end
+
+
+
+
+Daily 13/10/25
+
+Noah (Assigné Astek):
+    fait: travaille les widgets pour les areas sur la home page
+
+Pierre:
+    à faire: changer la technologie pour le back-end
+
+Thomas:
+    fait: réalisation des pages services et areas avec liaison avec le back-end
+
+Maxime:
+    fait: Aide Matthias pour la dockerisation du back-end
+
+Matthias:
+    à faire: changer la technologie pour le back-end
+
+
+Daily 14/10/25
+
+Noah (Assigné Astek):
+    à faire: Lier le la login page avec la database
+
+Pierre:
+    à faire: changer la technologie pour le back-end
+
+Thomas :
+    fait: page de services
+
+Maxime:
+    à faire: changer la technologie pour le back-end
+
+Matthias:
+    à faire: changer la technologie pour le back-end

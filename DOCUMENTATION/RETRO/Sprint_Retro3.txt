@@ -1,0 +1,27 @@
+Pierre:
+
+    Pierre a été débordé durant ce sprint
+
+    Note: Devrait apprendre à donner du travail à Maxime et venir à l'école
+
+Noah:
+
+    Noah n'a pas eu le temps de réaliser toutes ses tâches du à l'organisation des assignations ASTEK par rapport aux part-time de Thomas, Maxime et Pierre
+
+    Note: Ilias tu me veux du mal ?? Est-ce que je pourrai voir mon équipe ??? (LE MOMENT OU JAI PASSE LE PLUS DE TEMPS AVEC EUX, C EST EN PCP)
+
+Thomas:
+
+    Thomas a bien aimé le sprint car il était dynamique à son goût
+
+    Note: Devrait plus apprécier la présence de ses mates
+
+Maxime:
+
+    Maxime a trouvé le docker très difficile à réaliser et a eu une mauvaise communication avec Pierre
+
+    Note: Avoir une meilleure organisation avec Pierre
+
+Matthias:
+
+    Matthias a du mal sur la dockerisation du back-end car il y a une mauvaise documentation sur Encore

@@ -1,0 +1,88 @@
+{
+  "id": "reddit_gamedev_posts_to_discord",
+  "name": "reddit_gamedev_posts_to_discord",
+  "displayName": "Reddit game dev discussions to Discord",
+  "description": "Share game development discussions and tutorials from Reddit to Discord",
+  "iconUrl": "",
+
+  "category": "Gaming",
+  "tags": ["reddit", "discord", "game dev", "learning", "community"],
+
+  "author": "official",
+
+  "isPublic": true,
+  "isActive": true,
+
+  "requiredServices": [],
+
+  "configurationTemplate": {
+    "subreddit": {
+      "type": "string",
+      "label": "Subreddit",
+      "description": "Game dev subreddit to monitor",
+      "required": true,
+      "placeholder": "gamedev"
+    },
+    "discordChannelId": {
+      "type": "string",
+      "label": "Discord Channel ID",
+      "description": "Channel to share posts",
+      "required": true,
+      "placeholder": "123456789012345678"
+    },
+    "minScore": {
+      "type": "number",
+      "label": "Minimum Score",
+      "description": "Only share posts above this score",
+      "required": true,
+      "placeholder": "50"
+    }
+  },
+
+  "steps": [
+    {
+      "type": "trigger",
+      "eventId": "reddit_new_post_in_subreddit",
+      "serviceId": "reddit",
+      "configuration": {
+        "subreddit": "{{config.subreddit}}"
+      },
+      "timing": {
+        "type": "immediate"
+      },
+      "conditions": {
+        "conditions": [
+          {
+            "field": "score",
+            "operator": "greater_than",
+            "value": "{{config.minScore}}"
+          }
+        ]
+      }
+    },
+    {
+      "type": "action",
+      "eventId": "discord_send_message",
+      "serviceId": "discord",
+      "configuration": {
+        "channelId": "{{config.discordChannelId}}",
+        "message": "Popular on r/{{config.subreddit}}\n\n{{trigger.title}}\n\nby u/{{trigger.author}} | Score: {{trigger.score}}\n\n{{trigger.url}}"
+      },
+      "timing": {
+        "type": "immediate"
+      }
+    }
+  ],
+
+  "examples": [
+    {
+      "title": "Game dev learning resources",
+      "description": "Share popular gamedev posts with team",
+      "configuration": {
+        "subreddit": "gamedev",
+        "discordChannelId": "123456789012345678",
+        "minScore": 100
+      }
+    }
+  ]
+}

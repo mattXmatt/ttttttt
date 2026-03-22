@@ -1,0 +1,71 @@
+{
+  "id": "youtube_to_discord_gaming_stream",
+  "name": "youtube_to_discord_gaming_stream",
+  "displayName": "YouTube gaming stream to Discord",
+  "description": "Announce YouTube gaming livestreams and premieres to Discord",
+  "iconUrl": "",
+
+  "category": "Gaming",
+  "tags": ["youtube", "discord", "streaming", "live", "gaming"],
+
+  "author": "official",
+
+  "isPublic": true,
+  "isActive": true,
+
+  "requiredServices": [],
+
+  "configurationTemplate": {
+    "channelId": {
+      "type": "string",
+      "label": "YouTube Channel ID",
+      "description": "Gaming channel to monitor",
+      "required": true,
+      "placeholder": "UCxxxxxxxxxxxxxxxxxx"
+    },
+    "discordChannelId": {
+      "type": "string",
+      "label": "Discord Channel ID",
+      "description": "Channel to post stream notifications",
+      "required": true,
+      "placeholder": "123456789012345678"
+    }
+  },
+
+  "steps": [
+    {
+      "type": "trigger",
+      "eventId": "youtube_new_video_in_channel",
+      "serviceId": "google_youtube",
+      "configuration": {
+        "channelId": "{{config.channelId}}"
+      },
+      "timing": {
+        "type": "immediate"
+      }
+    },
+    {
+      "type": "action",
+      "eventId": "discord_send_message",
+      "serviceId": "discord",
+      "configuration": {
+        "channelId": "{{config.discordChannelId}}",
+        "message": "New gaming stream/video!\n\n{{trigger.title}}\n\nWatch now: {{trigger.url}}"
+      },
+      "timing": {
+        "type": "immediate"
+      }
+    }
+  ],
+
+  "examples": [
+    {
+      "title": "Gaming livestream alerts",
+      "description": "Notify community of new streams",
+      "configuration": {
+        "channelId": "UCxxxxxxxxxxxxxxxxxx",
+        "discordChannelId": "123456789012345678"
+      }
+    }
+  ]
+}

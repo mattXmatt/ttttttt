@@ -1,0 +1,71 @@
+{
+  "id": "github_game_project_milestone",
+  "name": "github_game_project_milestone",
+  "displayName": "GitHub game project milestones to Discord",
+  "description": "Celebrate game development milestones and achievements on Discord",
+  "iconUrl": "",
+
+  "category": "Gaming",
+  "tags": ["github", "discord", "milestones", "game dev", "achievements"],
+
+  "author": "official",
+
+  "isPublic": true,
+  "isActive": true,
+
+  "requiredServices": [],
+
+  "configurationTemplate": {
+    "repository": {
+      "type": "string",
+      "label": "Repository",
+      "description": "Game project repository (owner/repo)",
+      "required": true,
+      "placeholder": "username/game-project"
+    },
+    "discordChannelId": {
+      "type": "string",
+      "label": "Discord Channel ID",
+      "description": "Channel for milestone celebrations",
+      "required": true,
+      "placeholder": "123456789012345678"
+    }
+  },
+
+  "steps": [
+    {
+      "type": "trigger",
+      "eventId": "github_new_star",
+      "serviceId": "github",
+      "configuration": {
+        "repository": "{{config.repository}}"
+      },
+      "timing": {
+        "type": "immediate"
+      }
+    },
+    {
+      "type": "action",
+      "eventId": "discord_send_message",
+      "serviceId": "discord",
+      "configuration": {
+        "channelId": "{{config.discordChannelId}}",
+        "message": "New star on {{config.repository}}!\n\nStarred by: {{trigger.username}}\n\nTotal stars: {{trigger.totalStars}}\n\nRepository: {{trigger.url}}"
+      },
+      "timing": {
+        "type": "immediate"
+      }
+    }
+  ],
+
+  "examples": [
+    {
+      "title": "Track game project popularity",
+      "description": "Celebrate each new star on your game repo",
+      "configuration": {
+        "repository": "username/game-project",
+        "discordChannelId": "123456789012345678"
+      }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+services:
+  mobile-client:
+    image: mobile-client-image:latest
+    build:
+      context: ./MobilApp/area_mobile
+      dockerfile: Dockerfile
+    profiles:
+      - build-only
+
+  apk-exporter:
+    image: docker:cli
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./build:/output
+    command: >
+      sh -c "
+              container_id=$$(docker create mobile-client-image:latest) &&
+              docker cp $$container_id:/app-release.apk /output/app-release.apk &&
+              docker rm $$container_id &&
+              echo 'APK exporté dans le dossier ./build'
+      "
+    profiles:
+      - build-only
+
+  web-client:
+    image: web-client-image:latest
+    build:
+      context: ./ClientWeb
+      dockerfile: Dockerfile
+    ports:
+      - "8081:8081"
+
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: area
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d area"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    restart: unless-stopped
+    ports:
+      - "1025:1025"  # SMTP server
+      - "8025:8025"  # Web UI
+    logging:
+      driver: "none"  # Disable logs for cleaner output
+
+  server:
+    build:
+      context: ./server-express
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    env_file: .env.prod
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:

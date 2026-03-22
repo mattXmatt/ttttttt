@@ -1,0 +1,139 @@
+.connectionComponent {
+    align-items: center;
+    justify-content: center;
+    width: 55vw;
+    margin-top: 5vh;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 5vh;
+}
+
+.connection_inputBar {
+    height: 5vh;
+    min-height: 40px;
+    width: 100%;
+    border-radius: 1.5vh;
+    background-color: #D9D9D9;
+    color: #1B232D;
+}
+
+.InputAndTitle {
+    width: 50%;
+}
+
+.registerBlock {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2vh;
+}
+
+.titleRegister {
+    margin: 0;
+    font-size: large;
+}
+
+.linkRegisterNow {
+    text-decoration: underline;
+    font-size: large;
+    color: rgb(28, 113, 224);
+}
+
+.linkRegisterNow:hover {
+    color: rgb(0, 182, 238);
+}
+
+.horizontalBar {
+    margin-top: 6vh;
+    margin-bottom: 6vh;
+    background-color: rgb(0, 0, 0);
+    height: 2px;
+    width: 50%;
+    border: unset;
+}
+
+.usernameInput, .surnameInput {
+    margin-bottom: 5vh;
+    display: flex;
+    justify-content: center;
+}
+
+.mailInput {
+    margin-bottom: 5vh;
+    display: flex;
+    justify-content: center;
+}
+
+.passwordInput {
+    display: flex;
+    justify-content: center;
+}
+
+.buttonBlock {
+    margin-top: 4vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.buttonCancel {
+    border-radius: 1.5vh;
+    background-color: #C40000;
+    height: 4vh;
+    width: 8vh;
+    margin-left: 5%;
+    font-size: 1.7vh;
+    color: white;
+    border: unset;
+}
+
+.buttonCancel:hover {
+    background-color: red;
+}
+
+.buttonCancel:active {
+    background-color: rgb(255, 88, 88);
+}
+
+.buttonSave {
+    border-radius: 1.5vh;
+    background-color: rgb(217, 217, 217);
+    height: 4vh;
+    width: 8vh;
+    font-size: 1.7vh;
+    color: rgb(0, 0, 0);
+    border: unset;
+}
+
+.buttonSave:hover {
+    background-color: rgb(190, 247, 255);
+}
+
+.buttonSave:active {
+    background-color: rgb(118, 216, 255);
+}
+
+.oauthBlock {
+    margin-top: 3vh;
+    text-align: center;
+}
+
+.passwordField {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.connection_inputBar {
+    width: 100%;
+    padding-right: 2.5rem;
+}
+
+.togglePasswordButton {
+    position: absolute;
+    right: 0.7rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #555;
+}

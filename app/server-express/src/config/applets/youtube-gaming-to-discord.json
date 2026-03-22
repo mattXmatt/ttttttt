@@ -1,0 +1,71 @@
+{
+  "id": "youtube_gaming_video_to_discord",
+  "name": "youtube_gaming_video_to_discord",
+  "displayName": "New YouTube gaming video to Discord",
+  "description": "Post Discord notification when you upload a new gaming video to YouTube",
+  "iconUrl": "",
+
+  "category": "Gaming",
+  "tags": ["youtube", "discord", "gaming", "video", "content"],
+
+  "author": "official",
+
+  "isPublic": true,
+  "isActive": true,
+
+  "requiredServices": [],
+
+  "configurationTemplate": {
+    "channelId": {
+      "type": "string",
+      "label": "YouTube Channel ID",
+      "description": "Your YouTube channel ID",
+      "required": true,
+      "placeholder": "UCxxxxxxxxxxxxxxxxxx"
+    },
+    "discordChannelId": {
+      "type": "string",
+      "label": "Discord Channel ID",
+      "description": "Channel to post video announcements",
+      "required": true,
+      "placeholder": "123456789012345678"
+    }
+  },
+
+  "steps": [
+    {
+      "type": "trigger",
+      "eventId": "youtube_new_video_in_channel",
+      "serviceId": "google_youtube",
+      "configuration": {
+        "channelId": "{{config.channelId}}"
+      },
+      "timing": {
+        "type": "immediate"
+      }
+    },
+    {
+      "type": "action",
+      "eventId": "discord_send_message",
+      "serviceId": "discord",
+      "configuration": {
+        "channelId": "{{config.discordChannelId}}",
+        "message": "New video uploaded!\n\n{{trigger.title}}\n\nWatch: {{trigger.url}}"
+      },
+      "timing": {
+        "type": "immediate"
+      }
+    }
+  ],
+
+  "examples": [
+    {
+      "title": "Gaming content announcements",
+      "description": "Share new gaming videos with community",
+      "configuration": {
+        "channelId": "UCxxxxxxxxxxxxxxxxxx",
+        "discordChannelId": "123456789012345678"
+      }
+    }
+  ]
+}

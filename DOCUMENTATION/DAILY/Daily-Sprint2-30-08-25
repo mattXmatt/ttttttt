@@ -1,0 +1,16 @@
+maxou :
+	- il a fini tout les root des service list dans backend
+mattxmatt :
+	- fini les services
+	
+	- docker a faire
+thomas :
+	- fini register
+	
+	- autentification context
+noah : 
+	- fini de set up tout les path des page et changer les l'emplacement de lapp
+
+	- refacto login et register
+pierre :
+  - fini le login register logout en form

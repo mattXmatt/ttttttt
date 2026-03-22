@@ -1,0 +1,71 @@
+{
+  "id": "github_game_issue_to_discord",
+  "name": "github_game_issue_to_discord",
+  "displayName": "GitHub game bug reports to Discord",
+  "description": "Forward game bug reports and issues from GitHub to Discord",
+  "iconUrl": "",
+
+  "category": "Gaming",
+  "tags": ["github", "discord", "bugs", "issues", "game dev"],
+
+  "author": "official",
+
+  "isPublic": true,
+  "isActive": true,
+
+  "requiredServices": [],
+
+  "configurationTemplate": {
+    "repository": {
+      "type": "string",
+      "label": "Repository",
+      "description": "GitHub repository to monitor (owner/repo)",
+      "required": true,
+      "placeholder": "username/game-project"
+    },
+    "discordChannelId": {
+      "type": "string",
+      "label": "Discord Channel ID",
+      "description": "Channel to post bug reports",
+      "required": true,
+      "placeholder": "123456789012345678"
+    }
+  },
+
+  "steps": [
+    {
+      "type": "trigger",
+      "eventId": "github_new_issue",
+      "serviceId": "github",
+      "configuration": {
+        "repository": "{{config.repository}}"
+      },
+      "timing": {
+        "type": "immediate"
+      }
+    },
+    {
+      "type": "action",
+      "eventId": "discord_send_message",
+      "serviceId": "discord",
+      "configuration": {
+        "channelId": "{{config.discordChannelId}}",
+        "message": "New Bug Report: {{trigger.title}}\n\nReported by: {{trigger.author}}\n\n{{trigger.body}}\n\nView: {{trigger.url}}"
+      },
+      "timing": {
+        "type": "immediate"
+      }
+    }
+  ],
+
+  "examples": [
+    {
+      "title": "Bug tracking for game projects",
+      "description": "Keep team informed of new bug reports",
+      "configuration": {
+        "repository": "username/game-project",
+        "discordChannelId": "123456789012345678"
+      }
+    }
+  ]
+}

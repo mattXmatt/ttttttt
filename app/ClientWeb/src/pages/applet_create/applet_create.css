@@ -1,0 +1,259 @@
+.create_container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    background-color: #f0f2f5;
+    min-height: 100vh;
+    color: #333;
+}
+
+.create_title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #1a1a1a;
+    margin-bottom: 30px;
+}
+
+.applet_flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    max-width: 900px;
+    margin-bottom: 30px;
+}
+
+.applet_block {
+    width: 100%;
+    position: relative;
+}
+
+.if_this,
+.then_that {
+    padding: 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 2px solid transparent;
+}
+
+.if_this {
+    background-color: #007aff;
+    color: white;
+}
+
+.then_that {
+    background-color: #28a745;
+    color: white;
+}
+
+.if_this.active {
+    border-color: #0056b3;
+    box-shadow: 0 0 15px rgba(0, 122, 255, 0.5);
+}
+
+.then_that.active {
+    border-color: #28a745;
+    box-shadow: 0 0 15px rgba(52, 199, 89, 0.5);
+}
+
+.if_text,
+.then_text {
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.selected_service {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-top: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+/* Nouveaux styles pour l'event sélectionné et le bouton "Changer" */
+.selected_event_display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+    width: 90%;
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    padding: 8px;
+}
+
+.selected_event {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #f0f0f0;
+    text-align: center;
+}
+
+.change_event_btn {
+    background-color: rgba(255, 255, 255, 0.8);
+    color: #333;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.change_event_btn:hover {
+    background-color: #fff;
+}
+
+.event_selection_area {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 900px;
+    margin-top: 20px;
+}
+
+.events_grid {
+    background-color: #2c2c2e;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+    color: white;
+}
+
+.events_grid h3 {
+    grid-column: 1 / -1;
+    color: white;
+    border-bottom: 2px solid #444;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+}
+
+.event_box_wrapper {
+    background-color: #3a3a3c;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+    color: white;
+}
+
+.event_box_wrapper:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+}
+
+.selected_event_box {
+    border-color: #007aff;
+    background-color: #0056b3;
+    box-shadow: 0 0 10px rgba(0, 122, 255, 0.4);
+}
+
+.services_dropdown {
+    position: absolute;
+    width: 100%;
+    background-color: #1c1c1e;
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    z-index: 10;
+    margin-top: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.services_dropdown h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.service_item {
+    padding: 12px 15px;
+    color: white;
+    background-color: #2c2c2e;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-weight: 500;
+}
+
+.service_item:last-child {
+    margin-bottom: 0;
+}
+
+.service_item:hover {
+    background-color: #3a3a3c;
+}
+
+/* Formulaire de création */
+.applet_form_container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 600px;
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    margin-top: 20px;
+}
+
+.applet_input {
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+    border: 1px solid #c8c8cd;
+    border-radius: 8px;
+    box-sizing: border-box; /* Important pour que le padding ne casse pas la largeur */
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.applet_input:focus {
+    outline: none;
+    border-color: #007aff;
+    box-shadow: 0 0 5px rgba(0, 122, 255, 0.3);
+}
+
+.create_applet_button {
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    background-color: #28a745;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.create_applet_button:hover {
+    background-color: #218838;
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.2);
+}
+
+.create_applet_button:disabled {
+    background-color: #a5d6a7;
+    cursor: not-allowed;
+    box-shadow: none;
+}

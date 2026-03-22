@@ -1,0 +1,71 @@
+{
+  "id": "twitch_live_to_discord",
+  "name": "twitch_live_to_discord",
+  "displayName": "Twitch stream live notification to Discord",
+  "description": "Automatically notify your Discord server when you go live on Twitch",
+  "iconUrl": "",
+
+  "category": "Gaming",
+  "tags": ["twitch", "discord", "streaming", "live", "gaming"],
+
+  "author": "official",
+
+  "isPublic": true,
+  "isActive": true,
+
+  "requiredServices": [],
+
+  "configurationTemplate": {
+    "streamerUsername": {
+      "type": "string",
+      "label": "Twitch Username",
+      "description": "Your Twitch username to monitor",
+      "required": true,
+      "placeholder": "your_username"
+    },
+    "discordChannelId": {
+      "type": "string",
+      "label": "Discord Channel ID",
+      "description": "Channel to post stream notifications",
+      "required": true,
+      "placeholder": "123456789012345678"
+    }
+  },
+
+  "steps": [
+    {
+      "type": "trigger",
+      "eventId": "twitch_stream_goes_live",
+      "serviceId": "twitch",
+      "configuration": {
+        "username": "{{config.streamerUsername}}"
+      },
+      "timing": {
+        "type": "immediate"
+      }
+    },
+    {
+      "type": "action",
+      "eventId": "discord_send_message",
+      "serviceId": "discord",
+      "configuration": {
+        "channelId": "{{config.discordChannelId}}",
+        "message": "LIVE NOW: {{trigger.title}}\n\nPlaying: {{trigger.game}}\n\nWatch at: https://twitch.tv/{{config.streamerUsername}}"
+      },
+      "timing": {
+        "type": "immediate"
+      }
+    }
+  ],
+
+  "examples": [
+    {
+      "title": "Stream announcements",
+      "description": "Notify community when going live",
+      "configuration": {
+        "streamerUsername": "your_username",
+        "discordChannelId": "123456789012345678"
+      }
+    }
+  ]
+}

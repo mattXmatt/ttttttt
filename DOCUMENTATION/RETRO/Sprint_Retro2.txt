@@ -1,0 +1,29 @@
+Pierre:
+
+    Pierre a trouvé ce sprint un peu difficile car il bloquait sur les mêmes tâches
+
+    Note: Ne doit pas trop se disperser dans ses recherches
+
+Noah:
+
+    Noah a trouvé ce sprint pénible car il a du à partir de ce moment la découvrir toutes les fonctionnalités du langage Flutter
+
+    Note: Devrait découper ses tâches en micro-tâches
+
+Thomas:
+
+    Thomas a bien aimé le sprint, il avancait avec un bon rythme
+
+    Note: Mieux se concentrer sur le travail
+
+Maxime:
+
+    Maxime a bien apprécié le sprint avec la mise en place des routes pour les services
+
+    Note: Avoir une meilleure organisation avec Pierre
+
+Matthias:
+
+    Matthias a beaucoup aimé ce sprint car il a pu faire sa partie préférée qui est le front
+
+    Note: Devrait rester plus longtemps sur le back-end

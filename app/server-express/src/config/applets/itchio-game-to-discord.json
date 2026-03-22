@@ -1,0 +1,61 @@
+{
+  "id": "itchio_new_game_to_discord",
+  "name": "itchio_new_game_to_discord",
+  "displayName": "itch.io game upload to Discord announcement",
+  "description": "Automatically announce new game uploads from itch.io to Discord",
+  "iconUrl": "",
+
+  "category": "Gaming",
+  "tags": ["itchio", "discord", "indie games", "game dev", "releases"],
+
+  "author": "official",
+
+  "isPublic": true,
+  "isActive": true,
+
+  "requiredServices": [],
+
+  "configurationTemplate": {
+    "discordChannelId": {
+      "type": "string",
+      "label": "Discord Channel ID",
+      "description": "Channel to announce game releases",
+      "required": true,
+      "placeholder": "123456789012345678"
+    }
+  },
+
+  "steps": [
+    {
+      "type": "trigger",
+      "eventId": "itchio_new_game_uploaded",
+      "serviceId": "itchio",
+      "configuration": {},
+      "timing": {
+        "type": "immediate"
+      }
+    },
+    {
+      "type": "action",
+      "eventId": "discord_send_message",
+      "serviceId": "discord",
+      "configuration": {
+        "channelId": "{{config.discordChannelId}}",
+        "message": "New game released on itch.io!\n\n{{trigger.title}}\n\n{{trigger.description}}\n\nPlay now: {{trigger.url}}"
+      },
+      "timing": {
+        "type": "immediate"
+      }
+    }
+  ],
+
+  "examples": [
+    {
+      "title": "Indie game releases",
+      "description": "Announce your indie games to community",
+      "configuration": {
+        "discordChannelId": "123456789012345678"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+Thomas :
+ - navbar
+ - footer
+ - home page
+
+Matthias :
+ - github projet task (découper les taches)
+ - back login & register
+
+Maxime :
+ - création file avec Root
+ - creation db
+
+Noah :
+ - mackette
+ - home page flutter
+ - login page propre
+
+Pierre :
+ - pas là

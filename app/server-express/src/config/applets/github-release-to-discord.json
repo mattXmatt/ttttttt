@@ -1,0 +1,71 @@
+{
+  "id": "github_game_release_to_discord",
+  "name": "github_game_release_to_discord",
+  "displayName": "GitHub game release to Discord",
+  "description": "Announce new game releases from GitHub to Discord",
+  "iconUrl": "",
+
+  "category": "Gaming",
+  "tags": ["github", "discord", "releases", "game dev", "updates"],
+
+  "author": "official",
+
+  "isPublic": true,
+  "isActive": true,
+
+  "requiredServices": [],
+
+  "configurationTemplate": {
+    "repository": {
+      "type": "string",
+      "label": "Repository",
+      "description": "GitHub repository to monitor (owner/repo)",
+      "required": true,
+      "placeholder": "username/game-project"
+    },
+    "discordChannelId": {
+      "type": "string",
+      "label": "Discord Channel ID",
+      "description": "Channel to announce releases",
+      "required": true,
+      "placeholder": "123456789012345678"
+    }
+  },
+
+  "steps": [
+    {
+      "type": "trigger",
+      "eventId": "github_new_release",
+      "serviceId": "github",
+      "configuration": {
+        "repository": "{{config.repository}}"
+      },
+      "timing": {
+        "type": "immediate"
+      }
+    },
+    {
+      "type": "action",
+      "eventId": "discord_send_message",
+      "serviceId": "discord",
+      "configuration": {
+        "channelId": "{{config.discordChannelId}}",
+        "message": "New Release: {{trigger.name}}\n\nVersion: {{trigger.tag}}\n\n{{trigger.description}}\n\nDownload: {{trigger.url}}"
+      },
+      "timing": {
+        "type": "immediate"
+      }
+    }
+  ],
+
+  "examples": [
+    {
+      "title": "Game release announcements",
+      "description": "Notify community of new game versions",
+      "configuration": {
+        "repository": "username/game-project",
+        "discordChannelId": "123456789012345678"
+      }
+    }
+  ]
+}

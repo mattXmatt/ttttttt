@@ -1,0 +1,42 @@
+.my_applet_title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 800;
+    color: black;
+    margin-top: 10vh;
+}
+
+.my_applet_grid {
+    display: grid;
+    margin-top: 5vh;
+    grid-template-columns: repeat(auto-fit, minmax(5vw, 15vw));
+    gap: 2rem;
+    justify-content: center;
+    margin-bottom: 5vh;
+}
+
+.applet_create {
+    display: flex;
+    justify-content: center;
+    margin-top: 3vh;
+    margin-bottom: 5vh;
+}
+
+.applet_create button {
+    background-color: black;
+    color: white;
+    border: none;
+    border-radius: 3rem;
+    padding: 1.2rem 2.5rem;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.applet_create button:hover {
+    transform: scale(1.05);
+}

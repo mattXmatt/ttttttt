@@ -1,0 +1,19 @@
+.service-connected-page {
+  min-height: 100vh;
+  padding: 48px 24px 64px;
+}
+
+.service-connected-title {
+  margin: 0 0 40px;
+  text-align: center;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 800;
+  color: #000;
+}
+
+.service-connected-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 220px));
+  justify-content: center;
+  gap: 24px;
+}
